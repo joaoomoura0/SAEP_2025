@@ -1,11 +1,11 @@
-package br.com.SAEP.controller;
+package com.saep.SAEP.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import com.SAEP.model.Usuario;
-import com.SAEP.service.UsuarioService;
+import com.saep.SAEP.model.Usuario;
+import com.saep.SAEP.service.UsuarioService;
 
 @Controller
 public class LoginController {

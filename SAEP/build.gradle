@@ -9,9 +9,9 @@ version = '0.0.1-SNAPSHOT'
 description = 'Projeto SAEP 2025'
 
 java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(17)
-	}
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(23)
+    }
 }
 
 configurations {

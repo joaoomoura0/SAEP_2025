@@ -1,6 +1,6 @@
-package br.com.SAEP.repository;
+package com.saep.SAEP.repository;
 
-import br.com.SAEP.model.Produto;
+import com.saep.SAEP.model.Produto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

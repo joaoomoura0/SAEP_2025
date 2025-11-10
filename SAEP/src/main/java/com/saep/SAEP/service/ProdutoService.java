@@ -1,7 +1,7 @@
-package br.com.SAEP.service;
+package com.saep.SAEP.service;
 
-import br.com.SAEP.model.Produto;
-import br.com.SAEP.repository.ProdutoRepository;
+import com.saep.SAEP.model.Produto;
+import com.saep.SAEP.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

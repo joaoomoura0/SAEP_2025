@@ -1,4 +1,4 @@
-package br.com.SAEP.controller;
+package com.saep.SAEP.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

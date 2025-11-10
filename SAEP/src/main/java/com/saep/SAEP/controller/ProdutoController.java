@@ -1,7 +1,7 @@
-package br.com.SAEP.controller;
+package com.saep.SAEP.controller;
 
-import br.com.SAEP.model.Produto;
-import br.com.SAEP.service.ProdutoService;
+import com.saep.SAEP.model.Produto;
+import com.saep.SAEP.service.ProdutoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

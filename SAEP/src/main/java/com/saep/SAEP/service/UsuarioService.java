@@ -1,7 +1,7 @@
-package br.com.SAEP.service;
+package com.saep.SAEP.service;
 
-import br.com.SAEP.model.Usuario;
-import br.com.SAEP.repository.UsuarioRepository;
+import com.saep.SAEP.model.Usuario;
+import com.saep.SAEP.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

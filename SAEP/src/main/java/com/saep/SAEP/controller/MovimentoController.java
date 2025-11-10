@@ -1,7 +1,7 @@
-package br.com.SAEP.controller;
+package com.saep.SAEP.controller;
 
-import br.com.SAEP.model.Movimento;
-import br.com.SAEP.service.MovimentoService;
+import com.saep.SAEP.model.Movimento;
+import com.saep.SAEP.service.MovimentoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
