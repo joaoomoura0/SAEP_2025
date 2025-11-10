@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SAEP - Sistema de Gestão</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>SAEP</h2>
+        <nav>
+            <ul>
+                <li><a th:href="@{/home}" class="ativo">Início</a></li>
+                <li><a th:href="@{/app/produtos}">Cadastro de Produtos</a></li>
+                <li><a th:href="@{/app/gestao}">Gestão de Estoque</a></li>
+                <li><a th:href="@{/login}">Sair</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="conteudo">
+        <header class="topo">
+            <h1>Bem-vindo ao Sistema SAEP</h1>
+            <p th:if="${usuario != null}" th:text="'Usuário: ' + ${usuario.nome}"></p>
+        </header>
+
+        <section class="cards">
+            <div class="card" onclick="window.location.href='/app/produtos'">
+                <h3>📦 Cadastro de Produtos</h3>
+                <p>Adicione, edite e visualize produtos facilmente.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/app/gestao'">
+                <h3>📊 Gestão de Estoque</h3>
+                <p>Controle a entrada e saída de ferramentas e insumos.</p>
+            </div>
+        </section>
+    </main>
+
+</div>
+</body>
+</html>

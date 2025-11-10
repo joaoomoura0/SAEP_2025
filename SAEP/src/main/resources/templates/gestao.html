@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Estoque - SAEP</title>
+    <link rel="stylesheet" th:href="@{/css/gestao.css}">
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <h2>SAEP</h2>
+        <nav>
+            <ul>
+                <li><a th:href="@{/home}">Início</a></li>
+                <li><a th:href="@{/app/produtos}">Produtos</a></li>
+                <li><a class="ativo" th:href="@{/app/gestao}">⚙️ Gestão</a></li>
+                <li><a th:href="@{/login}">Sair</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="conteudo">
+        <header>
+            <h1>Gestão de Estoque</h1>
+        </header>
+
+        <section class="formulario">
+            <h2>Registrar Movimento</h2>
+
+            <section class="alerta" th:if="${!produtosBaixos.isEmpty()}">
+                <h2>Produtos com estoque baixo</h2>
+                <ul>
+                    <li th:each="p : ${produtosBaixos}">
+                        <strong th:text="${p.descproduto}"></strong> —
+                        <span th:text="'Estoque atual: ' + ${p.estoqueatual}"></span>
+                        (<span th:text="'Mínimo: ' + ${p.estoqueminimo}"></span>)
+                    </li>
+                </ul>
+            </section>
+
+
+            <form th:action="@{/app/gestao/registrar}" method="post" th:object="${movimento}">
+                <label>Produto:</label>
+                <select th:field="*{produto.id}" required>
+                    <option value="">Selecione...</option>
+                    <option th:each="p : ${produtos}"
+                            th:value="${p.id}"
+                            th:text="${p.descproduto}"></option>
+                </select>
+
+                <label>Tipo:</label>
+                <select th:field="*{tipomovto}" required>
+                    <option value="E">Entrada</option>
+                    <option value="S">Saída</option>
+                </select>
+
+                <label>Quantidade:</label>
+                <input type="number" step="0.01" min="0" th:field="*{qtdmovto}" required>
+
+                <button type="submit">Registrar</button>
+            </form>
+        </section>
+
+        <section class="historico">
+            <h2>Histórico de Movimentações</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produto</th>
+                    <th>Tipo</th>
+                    <th>Quantidade</th>
+                    <th>Data/Hora</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${movimentos}">
+                    <td th:text="${m.idtransacao}"></td>
+                    <td th:text="${m.produto.descproduto}"></td>
+                    <td th:text="${m.tipomovto == 'E' ? 'Entrada' : 'Saída'}"></td>
+                    <td th:text="${m.qtdmovto}"></td>
+                    <td th:text="${#dates.format(m.datahoramovto, 'dd/MM/yyyy HH:mm')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>
